@@ -1,0 +1,13 @@
+﻿collection_name: crewai_game_code
+persist_directory: storage/chroma_db
+manifest_store: storage/knowledge_manifest.json
+data_path: data
+history_path: historyCode
+allow_knowledge_file_type: [".py"]
+k: 4
+candidate_k: 8
+min_relevance_score: 0.0
+chunk_size: 1000
+chunk_overlap: 120
+batch_size: 10
+separators: ["\n\nclass ", "\n\ndef ", "\n    def ", "\n\n", "\n", " ", ""]

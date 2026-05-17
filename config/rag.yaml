@@ -1,0 +1,15 @@
+﻿chat_model_name: deepseek-chat
+embedding_model_name: text-embedding-v4
+summary_prompt: |
+  你是一个Python游戏开发助手。请根据用户需求和历史代码片段，提炼可复用的实现方案。
+
+  用户需求：
+  {input}
+
+  历史代码片段：
+  {context}
+
+  请输出：
+  1. 可复用的游戏结构或函数
+  2. 可能需要注意的依赖、事件循环、碰撞检测或计分逻辑
+  3. 可以直接借鉴的代码线索

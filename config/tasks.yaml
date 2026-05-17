@@ -1,0 +1,32 @@
+﻿code_task:
+  description: >
+    用户提出了一个代码或工程开发需求：
+    {game}
+
+    请先理解需求意图，再编写解决方案。你可以是实现一个脚本、函数、类、API、自动化工具、数据处理流程、前端原型、游戏代码，或对现有工程代码的改造方案。
+    如果历史代码或知识库中有可参考内容，请使用 RAG 工具检索并吸收有价值的结构或实现思路。
+  expected_output: >
+    输出完整、可运行、可维护的代码。必要时可包含极少量注释，但最终应以代码为主，不要写无关解释。
+  agent: senior_engineer_agent
+
+review_task:
+  description: >
+    用户需求如下：
+    {game}
+
+    请审查上一阶段产出的代码。重点检查语法错误、运行错误、缺失导入、路径和平台兼容性、异常处理、安全风险、需求遗漏和逻辑问题。
+    如有必要，请使用 code_interpreter 实际执行小型验证，使用 file_search 搜索历史代码作为参考，然后输出修正后的完整代码。
+  expected_output: >
+    输出经过修正的完整代码。不要只给建议，除非用户明确只要求分析。
+  agent: qa_engineer_agent
+
+evaluate_task:
+  description: >
+    用户需求如下：
+    {game}
+
+    请对最终代码做首席质量审查，确保代码与用户需求一致、结构清晰、能直接使用。
+    如果发现仍有问题，请直接修正。最终答案只输出最终代码，不要额外包裹长篇解释。
+  expected_output: >
+    输出最终可交付代码。代码可以使用 Markdown 代码块包裹。
+  agent: chief_qa_engineer_agent
